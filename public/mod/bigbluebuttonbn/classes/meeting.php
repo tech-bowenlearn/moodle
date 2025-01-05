@@ -252,7 +252,8 @@ class meeting {
         $meetinginfo->createtime = null;
 
         $info = self::retrieve_cached_meeting_info($this->instance, $updatecache);
-        if (!empty($info)) {
+        // set statusrunning to true if we have info AND after start time, no time, or user can join early.
+        if (!empty($info) && (!$instance->before_start_time() || $instance->user_can_join_early())) {
             $meetinginfo->statusrunning = $info['running'] === 'true';
             $meetinginfo->createtime = $info['createTime'] ?? null;
             $totalusercount = isset($info['participantCount']) ? $info['participantCount'] : 0;
@@ -316,14 +317,14 @@ class meeting {
         if ($instance->has_user_limit_been_reached($meetinginfo->totalusercount)) {
             return get_string('view_message_conference_user_limit_reached', 'bigbluebuttonbn');
         }
+        if ($instance->before_start_time() && !$instance->user_can_join_early()) {
+            return get_string('view_message_conference_not_started', 'bigbluebuttonbn');
+        }
         if ($meetinginfo->statusrunning) {
             return get_string('view_message_conference_in_progress', 'bigbluebuttonbn');
         }
         if ($instance->user_must_wait_to_join() && !$instance->user_can_force_join()) {
             return get_string('view_message_conference_wait_for_moderator', 'bigbluebuttonbn');
-        }
-        if ($instance->before_start_time()) {
-            return get_string('view_message_conference_not_started', 'bigbluebuttonbn');
         }
         if ($instance->has_ended()) {
             return get_string('view_message_conference_has_ended', 'bigbluebuttonbn');

@@ -96,7 +96,7 @@ class mod_bigbluebuttonbn_mod_form extends moodleform_mod {
         // Add block 'Guest Access'.
         $this->bigbluebuttonbn_mform_add_block_guest_access($mform, $cfg, $this->current);
         // Add block 'Schedule'.
-        $this->bigbluebuttonbn_mform_add_block_schedule($mform, $this->current);
+        $this->bigbluebuttonbn_mform_add_block_schedule($mform, $cfg,$this->current);
         // Now add subplugins form elements.
         $this->add_subplugins_elements();
         // Add standard grading elements.
@@ -711,7 +711,7 @@ class mod_bigbluebuttonbn_mod_form extends moodleform_mod {
      * @param stdClass $activity
      * @return void
      */
-    private function bigbluebuttonbn_mform_add_block_schedule(MoodleQuickForm &$mform, stdClass &$activity) {
+    private function bigbluebuttonbn_mform_add_block_schedule(MoodleQuickForm &$mform, array $cfg, stdClass &$activity) {
         $mform->addElement('header', 'schedule', get_string('mod_form_block_schedule', 'bigbluebuttonbn'));
         if (!empty($activity->openingtime) || !empty($activity->closingtime)) {
             $mform->setExpanded('schedule');
@@ -722,6 +722,14 @@ class mod_bigbluebuttonbn_mod_form extends moodleform_mod {
         $mform->addElement('date_time_selector', 'closingtime',
             get_string('mod_form_field_closingtime', 'bigbluebuttonbn'), ['optional' => true]);
         $mform->setDefault('closingtime', 0);
+        $field = ['type' => 'hidden', 'name' => 'moderatorscanjoinearly', 'data_type' => PARAM_INT, 'description_key' => null];
+        if ($cfg['moderatorscanjoinearly_editable']) {
+            $field['type'] = 'advcheckbox';
+            $field['description_key'] = 'mod_form_field_moderators_can_join_early';
+        }
+        $this->bigbluebuttonbn_mform_add_element($mform, $field['type'], $field['name'], $field['data_type'],
+            $field['description_key'], $cfg['moderatorscanjoinearly_default']);
+    
     }
 
     /**

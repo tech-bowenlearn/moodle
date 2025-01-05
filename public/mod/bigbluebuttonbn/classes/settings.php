@@ -827,6 +827,29 @@ class settings {
                 $item,
                 $participantsettings
             );
+            $item = new configcheckbox(
+                'bigbluebuttonbn_moderatorscanjoinearly_editable',
+                get_string('config_moderatorscanjoinearly_editable', 'bigbluebuttonbn'),
+                get_string('config_moderatorscanjoinearly_editable_description', 'bigbluebuttonbn'),
+                0
+            );
+            $this->add_conditional_element(
+                'moderatorscanjoinearly_editable',
+                $item,
+                $participantsettings
+            );
+            $item = new configcheckbox(
+                'bigbluebuttonbn_moderatorscanjoinearly_default',
+                get_string('config_moderatorscanjoinearly_default', 'bigbluebuttonbn'),
+                get_string('config_moderatorscanjoinearly_default_description', 'bigbluebuttonbn'),
+                0
+            );
+            $this->add_conditional_element(
+                'moderatorscanjoinearly_default',
+                $item,
+                $participantsettings
+            );
+
         }
         $this->admin->add($this->parent, $participantsettings);
     }
