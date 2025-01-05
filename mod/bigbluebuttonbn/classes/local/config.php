@@ -125,6 +125,10 @@ class config {
             'checksum_algorithm' => self::DEFAULT_CHECKSUM_ALGORITHM,
             'showpresentation_default' => true,
             'showpresentation_editable' => false,
+            'calendareventdelay_editable' => false,
+            'calendareventdelay_default' => '0',
+
+
         ];
     }
 
@@ -255,6 +259,9 @@ class config {
             'guestaccess_enabled' => self::get('guestaccess_enabled'),
             'showpresentation_editable' => self::get('showpresentation_editable'),
             'showpresentation_default' => self::get('showpresentation_default'),
+            'calendareventdelay_editable' => self::get('calendareventdelay_editable'),
+            'calendareventdelay_default' => self::get('calendareventdelay_default'),
+
         ];
     }
 

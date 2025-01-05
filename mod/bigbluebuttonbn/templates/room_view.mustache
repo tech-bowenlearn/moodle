@@ -51,6 +51,12 @@
                         {{#userdate}} {{.}}, {{#str}} strftimedaydatetime, langconfig {{/str}} {{/userdate}}
                   </span>
                 {{/openingtime}}
+                {{#startingtime}}
+                    <div class="conf-starting">
+                        <span class="font-weight-bold">{{#str}}mod_form_field_startingtime, bigbluebuttonbn{{/str}}:</span>
+                        {{#userdate}} {{.}}, {{#str}} strftimedaydatetime, langconfig {{/str}} {{/userdate}}
+                    </div>
+                {{/startingtime}}
                 {{#closingtime}}
                     <div class="conf-closing">
                         <span class="font-weight-bold">{{#str}}mod_form_field_closingtime, bigbluebuttonbn{{/str}}:</span>

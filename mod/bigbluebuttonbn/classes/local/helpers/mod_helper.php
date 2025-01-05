@@ -161,19 +161,37 @@ class mod_helper {
             return;
         }
 
+        // Creates the description detailing the time delay for the calendar event
+        if (empty($bigbluebuttonbn->calendareventdelay)) {
+            $bigbluebuttonbn->calendareventdelay = 0;
+        }
+        $timedelay = $bigbluebuttonbn->calendareventdelay;
+        $timedelaydesc = "";
+        if ($timedelay != 0) {
+            if ($timedelay > 1) {
+                $timedelaydesc = get_string('calendareventdelay_description_minutes_before', 'bigbluebuttonbn', $timedelay) . PHP_EOL;
+            } else if ($timedelay == 1) {
+                $timedelaydesc = get_string('calendareventdelay_description_minute_before', 'bigbluebuttonbn') . PHP_EOL;
+            } else if ($timedelay == -1) {
+                $timedelaydesc = get_string('calendareventdelay_description_minute_after', 'bigbluebuttonbn') . PHP_EOL;
+            } else if ($timedelay < 1) {
+                $timedelaydesc = get_string('calendareventdelay_description_minutes_after', 'bigbluebuttonbn', $timedelay * -1) . PHP_EOL;
+            }
+        }
+
         // Add event to the calendar as openingtime is set.
         $event = (object) [
             'eventtype' => logger::EVENT_MEETING_START,
             'type' => CALENDAR_EVENT_TYPE_ACTION,
             'name' => get_string('calendarstarts', 'bigbluebuttonbn', $bigbluebuttonbn->name),
-            'description' => format_module_intro('bigbluebuttonbn', $bigbluebuttonbn, $bigbluebuttonbn->coursemodule, false),
+            'description' => $timedelaydesc . format_module_intro('bigbluebuttonbn', $bigbluebuttonbn, $bigbluebuttonbn->coursemodule, false),
             'format' => FORMAT_HTML,
             'courseid' => $bigbluebuttonbn->course,
             'groupid' => 0,
             'userid' => 0,
             'modulename' => 'bigbluebuttonbn',
             'instance' => $bigbluebuttonbn->id,
-            'timestart' => $bigbluebuttonbn->openingtime,
+            'timestart' => $bigbluebuttonbn->openingtime + ($bigbluebuttonbn->calendareventdelay * 60),
             'timeduration' => 0,
             'timesort' => $bigbluebuttonbn->openingtime,
             'visible' => instance_is_visible('bigbluebuttonbn', $bigbluebuttonbn),
