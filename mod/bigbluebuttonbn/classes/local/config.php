@@ -125,6 +125,9 @@ class config {
             'checksum_algorithm' => self::DEFAULT_CHECKSUM_ALGORITHM,
             'showpresentation_default' => true,
             'showpresentation_editable' => false,
+            'moderatorscanjoinearly_editable' => false,
+            'moderatorscanjoinearly_default' => false,
+
         ];
     }
 
@@ -255,6 +258,9 @@ class config {
             'guestaccess_enabled' => self::get('guestaccess_enabled'),
             'showpresentation_editable' => self::get('showpresentation_editable'),
             'showpresentation_default' => self::get('showpresentation_default'),
+            'moderatorscanjoinearly_editable' => self::get('moderatorscanjoinearly_editable'),
+            'moderatorscanjoinearly_default' => self::get('moderatorscanjoinearly_default'),
+
         ];
     }
 
