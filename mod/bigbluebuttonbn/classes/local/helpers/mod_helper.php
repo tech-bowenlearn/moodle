@@ -192,11 +192,16 @@ class mod_helper {
             'modulename' => 'bigbluebuttonbn',
             'instance' => $bigbluebuttonbn->id,
             'timestart' => $bigbluebuttonbn->openingtime + ($bigbluebuttonbn->calendareventdelay * 60),
-            'timeduration' => $bigbluebuttonbn->closingtime - ($bigbluebuttonbn->openingtime + ($bigbluebuttonbn->calendareventdelay * 60)),
+            'timeduration' => 0,
             'timesort' => $bigbluebuttonbn->openingtime,
             'visible' => instance_is_visible('bigbluebuttonbn', $bigbluebuttonbn),
             'priority' => null,
         ];
+
+        // If a closing time is set, then set the calendar event's duration to be the duration of the meeting.
+        if ($bigbluebuttonbn->closingtime > 0) {
+            $event->timeduration = $bigbluebuttonbn->closingtime - ($bigbluebuttonbn->openingtime + ($bigbluebuttonbn->calendareventdelay * 60));
+        }
 
         // Update the event in calendar when/if eventid was found.
         if ($eventid) {
