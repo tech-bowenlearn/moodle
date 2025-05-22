@@ -192,7 +192,7 @@ class mod_helper {
             'modulename' => 'bigbluebuttonbn',
             'instance' => $bigbluebuttonbn->id,
             'timestart' => $bigbluebuttonbn->openingtime + ($bigbluebuttonbn->calendareventdelay * 60),
-            'timeduration' => 0,
+            'timeduration' => $bigbluebuttonbn->closingtime - ($bigbluebuttonbn->openingtime + ($bigbluebuttonbn->calendareventdelay * 60)),
             'timesort' => $bigbluebuttonbn->openingtime,
             'visible' => instance_is_visible('bigbluebuttonbn', $bigbluebuttonbn),
             'priority' => null,
