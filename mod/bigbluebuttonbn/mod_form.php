@@ -205,6 +205,10 @@ class mod_bigbluebuttonbn_mod_form extends moodleform_mod {
             if ($data['calendareventdelay'] < 0 || $data['calendareventdelay'] > 999) {
                 $errors['calendareventdelay'] = get_string('bbbinvalidcalendareventdelay', 'bigbluebuttonbn');
             }
+            else if (isset($data['closingtime']) && isset($data['openingtime']) && $data['closingtime'] > 0 &&
+                $data['calendareventdelay'] * 60 + $data['openingtime'] >= $data['closingtime']) {
+                $errors['calendareventdelay'] = get_string('bbbcalendareventdelayoverlapsclosingtime', 'bigbluebuttonbn');
+            }
         }
         if (isset($data['voicebridge'])) {
             if (!bigbluebutton_proxy::is_voicebridge_number_unique($data['instance'], $data['voicebridge'])) {

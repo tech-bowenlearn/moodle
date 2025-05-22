@@ -30,6 +30,7 @@ $string['credentials_warning'] = 'The use of default server credentials will soo
 $string['bbbduetimeoverstartingtime'] = 'The close time must be later than the open time.';
 $string['bbbdurationwarning'] = 'The maximum duration for this session is %duration% minutes.';
 $string['bbbinvalidcalendareventdelay'] = 'The calendar event delay must be a zero or positive no greater than 999.';
+$string['bbbcalendareventdelayoverlapsclosingtime'] = 'The calendar delay must be less than the duration of the meeting.';
 $string['bbbrecordwarning'] = 'This session may be recorded.';
 $string['bbbrecordallfromstartwarning'] = 'This session is being recorded from the start.';
 $string['bigbluebuttonbn:addinstance'] = 'Add a new BigBlueButton room';
