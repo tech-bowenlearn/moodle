@@ -1051,7 +1051,7 @@ EOF;
      * @return bool
      */
     public function is_currently_open(): bool {
-        if ($this->before_start_time()) {
+        if ($this->before_start_time() && !$this->user_can_join_early()) {
             return false;
         }
 
@@ -1073,6 +1073,20 @@ EOF;
         }
 
         return (bool) $this->get_instance_var('wait');
+    }
+
+    /**
+     * Whether the user can join regardless of open time.
+     *
+     * @return bool
+     */
+    public function user_can_join_early(): bool {
+        $moderatorscanjoinearly = $this->get_instance_var('moderatorscanjoinearly') == 1;
+        if ($this->user_can_force_join() && $moderatorscanjoinearly) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
