@@ -827,6 +827,30 @@ class settings {
                 $item,
                 $participantsettings
             );
+            $item = new configcheckbox(
+                'bigbluebuttonbn_calendareventdelay_editable',
+                get_string('config_calendareventdelay_editable', 'bigbluebuttonbn'),
+                get_string('config_calendareventdelay_editable_description', 'bigbluebuttonbn'),
+                0
+            );
+            $this->add_conditional_element(
+                'calendareventdelay_editable',
+                $item,
+                $participantsettings
+            );
+            $item = new configtext(
+                'bigbluebuttonbn_calendareventdelay_default',
+                get_string('config_calendareventdelay_default', 'bigbluebuttonbn'),
+                get_string('config_calendareventdelay_default_description', 'bigbluebuttonbn'),
+                0,
+                PARAM_INT
+            );
+            $this->add_conditional_element(
+                'calendareventdelay_default',
+                $item,
+                $participantsettings
+            );
+
         }
         $this->admin->add($this->parent, $participantsettings);
     }

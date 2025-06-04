@@ -114,6 +114,22 @@ function xmldb_bigbluebuttonbn_upgrade($oldversion = 0) {
     // Automatically generated Moodle v5.3.0 release upgrade line.
     // Put any upgrade step following this.
 
+    // Update to add calendar event delay
+    if ($oldversion < 2026100501) {
+
+        // Define field calendareventdelay to be added to bigbluebuttonbn.
+        $table = new xmldb_table('bigbluebuttonbn');
+
+        $field = new xmldb_field('calendareventdelay', XMLDB_TYPE_INTEGER, '4', null, XMLDB_NOTNULL, null, '0', 'closingtime');
+        // Conditionally launch add field calendareventdelay.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Bigbluebuttonbn savepoint reached.
+        upgrade_mod_savepoint(true, 2026100501, 'bigbluebuttonbn');
+    }
+
     return true;
 }
 

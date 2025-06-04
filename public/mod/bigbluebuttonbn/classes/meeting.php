@@ -239,6 +239,12 @@ class meeting {
         ];
         if ($instance->get_instance_var('openingtime')) {
             $meetinginfo->openingtime = intval($instance->get_instance_var('openingtime'));
+            // get calendareventdelay and set starting time
+            if ($instance->get_instance_var('calendareventdelay')) {
+                $meetinginfo->calendareventdelay = intval($instance->get_instance_var('calendareventdelay'));
+                $startingtime = intval($instance->get_instance_var('openingtime') + $instance->get_instance_var('calendareventdelay') * 60);
+                $meetinginfo->startingtime = $startingtime;
+            }        
         }
         if ($instance->get_instance_var('closingtime')) {
             $meetinginfo->closingtime = intval($instance->get_instance_var('closingtime'));
@@ -316,14 +322,25 @@ class meeting {
         if ($instance->has_user_limit_been_reached($meetinginfo->totalusercount)) {
             return get_string('view_message_conference_user_limit_reached', 'bigbluebuttonbn');
         }
+        if ($meetinginfo->statusrunning && !$instance->before_open_time()) {
+            return get_string('view_message_conference_in_progress', 'bigbluebuttonbn');
+        }
+        if ($meetinginfo->statusrunning && $instance->before_open_time()) {
+            return get_string('view_message_conference_wait_for_start_time', 'bigbluebuttonbn');
+            // return "". get_string('view_message_conference_wait_for_start_time', 'bigbluebuttonbn') . "";
+        }
+        if (!$instance->before_open_time() && !$instance->has_ended() && $instance->user_must_wait_to_join() && !$instance->user_can_force_join()) {
+            return get_string('view_message_conference_wait_for_moderator', 'bigbluebuttonbn');
+        }
+
         if ($meetinginfo->statusrunning) {
             return get_string('view_message_conference_in_progress', 'bigbluebuttonbn');
         }
         if ($instance->user_must_wait_to_join() && !$instance->user_can_force_join()) {
             return get_string('view_message_conference_wait_for_moderator', 'bigbluebuttonbn');
         }
-        if ($instance->before_start_time()) {
-            return get_string('view_message_conference_not_started', 'bigbluebuttonbn');
+        if ($instance->before_open_time()) {
+            return get_string('view_message_conference_not_open_yet', 'bigbluebuttonbn');
         }
         if ($instance->has_ended()) {
             return get_string('view_message_conference_has_ended', 'bigbluebuttonbn');

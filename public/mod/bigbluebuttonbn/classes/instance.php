@@ -1018,11 +1018,11 @@ EOF;
     }
 
     /**
-     * Whether the current time is before the scheduled start time.
+     * Whether the current time is before the scheduled open time.
      *
      * @return bool
      */
-    public function before_start_time(): bool {
+    public function before_open_time(): bool {
         $openingtime = $this->get_instance_var('openingtime');
         if (empty($openingtime)) {
             return false;
@@ -1051,7 +1051,7 @@ EOF;
      * @return bool
      */
     public function is_currently_open(): bool {
-        if ($this->before_start_time()) {
+        if ($this->before_open_time()) {
             return false;
         }
 

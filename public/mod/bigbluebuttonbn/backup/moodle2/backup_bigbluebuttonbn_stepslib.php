@@ -46,8 +46,8 @@ class backup_bigbluebuttonbn_activity_structure_step extends backup_activity_str
         $bigbluebuttonbn = new backup_nested_element('bigbluebuttonbn', ['id'], [
             'type', 'course', 'name', 'intro', 'introformat', 'meetingid',
             'moderatorpass', 'viewerpass', 'wait', 'record', 'recordallfromstart',
-            'recordhidebutton', 'welcome', 'voicebridge', 'openingtime', 'closingtime', 'timecreated',
-            'timemodified', 'presentation', 'participants', 'userlimit',
+            'recordhidebutton', 'welcome', 'voicebridge', 'openingtime', 'closingtime', 'calendareventdelay', 
+            'timecreated', 'timemodified', 'presentation', 'participants', 'userlimit',
             'recordings_html', 'recordings_deleted', 'recordings_imported', 'recordings_preview',
             'clienttype', 'muteonstart', 'completionattendance',
             'completionengagementchats', 'completionengagementtalks', 'completionengagementraisehand',
